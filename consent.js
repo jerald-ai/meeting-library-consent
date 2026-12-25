@@ -1,4 +1,6 @@
-import { authorizationId, isClaude, looksLikeEmail, redirectHost, returnUrl } from "./consent-lib.js";
+import {
+  authorizationId, friendlyError, isClaude, looksLikeEmail, redirectHost, returnUrl, tokenFromLink,
+} from "./consent-lib.js";
 
 const SUPABASE_URL = "https://kfoixcqdvxesxtnkmedo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BOEZlDkG0mouaeeOopkPzw_YBLvG_XF";
@@ -39,7 +41,7 @@ async function main() {
   const { data: { session }, error } = await db.auth.getSession();
   const fromLink = new URLSearchParams(location.hash.slice(1));
   if (!session && fromLink.get("error_code") === "otp_expired") {
-    return signIn("That sign-in link was already used or has expired. Ask for a new one.");
+    return signIn("That sign-in link was already used or has expired. Sign in with your password instead.");
   }
   if (!session) return signIn(error ? `Sign-in failed: ${error.message}` : undefined);
   // The email link points back at the request that was open when the email was asked for,
@@ -64,37 +66,94 @@ function signedIn(session) {
 }
 
 function signIn(message) {
-  const input = el("input", { type: "email", placeholder: "Your email address", "aria-label": "Email" });
-  const button = el("button", { class: "primary" }, "Email me a sign-in link");
-  const status = el("p", { class: "muted" }, "Use the email of your Meeting Library account.");
-  button.addEventListener("click", async () => {
-    if (!looksLikeEmail(input.value)) {
-      status.className = "error";
-      status.textContent = "Please enter a valid email address.";
-      return;
-    }
-    button.disabled = true;
-    const { error } = await db.auth.signInWithOtp({
-      email: input.value.trim(),
-      options: { shouldCreateUser: false, emailRedirectTo: returnUrl(location.href, id) },
-    });
-    button.disabled = false;
-    status.className = error ? "error" : "";
-    status.textContent = error
-      ? `Could not send the email: ${error.message}`
-      : "Check your email and click Sign in once. Then go back to Claude and click Connect again.";
+  const email = el("input", {
+    type: "email", name: "email", autocomplete: "username", placeholder: "Your email address", "aria-label": "Email",
   });
-  show(
-    el("h1", {}, "Sign in to Meeting Library"),
-    el("p", {}, "To let Claude read your meetings, first confirm it's you."),
+  const password = el("input", {
+    type: "password", name: "password", autocomplete: "current-password", placeholder: "Password", "aria-label": "Password",
+  });
+  const submit = el("button", { class: "primary", type: "submit" }, "Sign in");
+  const status = el("p", { role: "status" });
+  const say = (text, bad) => {
+    status.className = bad ? "error" : "";
+    status.textContent = text;
+  };
+  // Signed in right here, so the request of this page is the current one: go on to Allow.
+  const attempt = async (button, action) => {
+    button.disabled = true;
+    say("Signing in…");
+    try {
+      const { data, error } = await action();
+      if (error) return say(friendlyError(error), true);
+      await consent(data.session);
+    } catch (e) {
+      say(friendlyError(e), true);
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  const form = el("form", {
+    class: "stack",
+    onsubmit: (e) => {
+      e.preventDefault();
+      if (!looksLikeEmail(email.value)) return say("Please enter a valid email address.", true);
+      if (!password.value) return say("Please enter your password.", true);
+      return attempt(submit, () =>
+        db.auth.signInWithPassword({ email: email.value.trim(), password: password.value }));
+    },
+  }, email, password, submit);
+
+  const send = el("button", { type: "button" }, "Email me a sign-in link");
+  send.addEventListener("click", async () => {
+    if (!looksLikeEmail(email.value)) return say("Enter your email address above first.", true);
+    send.disabled = true;
+    say("Sending…");
+    const { error } = await db.auth
+      .signInWithOtp({
+        email: email.value.trim(),
+        options: { shouldCreateUser: false, emailRedirectTo: returnUrl(location.href, id) },
+      })
+      .catch((e) => ({ error: e }));
+    send.disabled = false;
+    if (error) return say(friendlyError(error), true);
+    say("Email sent. Copy its link and paste it above: don't click it.");
+  });
+  const link = el("input", {
+    type: "text", autocomplete: "off", placeholder: "Paste the sign-in link", "aria-label": "Sign-in link",
+  });
+  const go = el("button", { class: "primary", type: "submit" }, "Continue");
+  const linkForm = el("form", {
+    class: "row",
+    onsubmit: (e) => {
+      e.preventDefault();
+      const token = tokenFromLink(link.value, SUPABASE_URL);
+      if (!token) {
+        return say("This isn't a sign-in link sent by this page. Copy the whole link from the newest email.", true);
+      }
+      return attempt(go, () => db.auth.verifyOtp({ token_hash: token, type: "email" }));
+    },
+  }, link, go);
+  const byEmail = el(
+    "details",
+    {},
+    el("summary", {}, "No password, or forgotten? Use an email link"),
     el(
       "p",
       { class: "muted" },
-      "Tip: open the email link in the same browser where Claude is open. " +
-        "Supabase's free mailer sends at most about 2 emails per hour, so click once.",
+      "In the email, right-click the link and choose Copy link address, then paste it here. " +
+        "At most about 2 emails can be sent per hour.",
     ),
+    el("div", { class: "row" }, send),
+    linkForm,
+  );
+
+  show(
+    el("h1", {}, "Sign in to Meeting Library"),
+    el("p", {}, "To let Claude read your meetings, sign in with the same email and password as in the app."),
     message ? errorLine(message) : "",
-    el("div", { class: "row" }, input, button),
+    form,
+    byEmail,
     status,
   );
 }
@@ -158,7 +217,8 @@ async function consent(session) {
       el("button", {
         class: "link",
         onclick: async () => {
-          await db.auth.signOut();
+          // This browser only: the default ends every session, Claude's included.
+          await db.auth.signOut({ scope: "local" });
           signIn();
         },
       }, "Not you?"),

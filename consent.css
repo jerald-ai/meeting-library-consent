@@ -16,3 +16,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 button:disabled { opacity: 0.5; cursor: default; }
 .link { border: 0; background: none; color: var(--accent); padding: 0; font-size: 13px; }
 .host { font-family: ui-monospace, monospace; }
+.stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.stack input { flex: none; }
+details { margin-top: 16px; }
+summary { color: var(--accent); font-size: 13px; cursor: pointer; }
