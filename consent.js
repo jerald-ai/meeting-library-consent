@@ -32,7 +32,7 @@ const id = authorizationId(location.href);
 async function main() {
   if (!id) {
     show(
-      el("h1", {}, "Meeting Library"),
+      el("h1", {}, "Meetingale"),
       el("p", {}, "This page lets you approve Claude's read-only access to your meetings."),
       el("p", { class: "muted" }, "Open it from Claude: Settings › Connectors › Meeting Library › Connect."),
     );
@@ -52,7 +52,7 @@ async function main() {
 
 function signedIn(session) {
   show(
-    el("h1", {}, "✅ You're signed in on this browser"),
+    el("h1", {}, "You're signed in on this browser"),
     el("p", {}, `Signed in as ${session.user.email}.`),
     el(
       "p",
@@ -149,7 +149,8 @@ function signIn(message) {
   );
 
   show(
-    el("h1", {}, "Sign in to Meeting Library"),
+    el("p", { class: "slogan" }, "Talk. We’ll remember."),
+    el("h1", {}, "Sign in"),
     el("p", {}, "To let Claude read your meetings, sign in with the same email and password as in the app."),
     message ? errorLine(message) : "",
     form,

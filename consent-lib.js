@@ -54,7 +54,7 @@ export function tokenFromLink(text, supabaseUrl) {
 export function friendlyError(error) {
   switch (error?.code) {
     case "invalid_credentials":
-      return "Wrong email or password. Use the same ones as in the Meeting Library app.";
+      return "Wrong email or password. Use the same ones as in the Meetingale app.";
     case "over_email_send_rate_limit":
       return "No more emails can be sent for now (about 2 per hour). Use your password, or try again in an hour.";
     case "otp_expired":

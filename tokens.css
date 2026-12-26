@@ -1,0 +1,144 @@
+/* Meetingale : généré depuis tokens.json. Modifier tokens.json, pas ce fichier. */
+@font-face{font-family:"Quicksand";src:url("fonts/Quicksand.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/Figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root, [data-theme="light"]{
+  --ground: #ffffff;
+  --surface: #f5f5fb;
+  --raised: #ffffff;
+  --nav: #2b2d6e;
+  --line: #e0e0ee;
+  --line-strong: #7f80a3;
+  --ink: #1b1c47;
+  --ink-muted: #5a5c82;
+  --brand: #2b2d6e;
+  --on-brand: #ffffff;
+  --on-brand-muted: #c9caec;
+  --brand-lift: #42458f;
+  --action: #2b2d6e;
+  --on-action: #ffffff;
+  --action-hover: #3d409a;
+  --action-soft: #e8e8f8;
+  --voice: #f5a524;
+  --on-voice: #1b1c47;
+  --voice-soft: #fff0d2;
+  --voice-ink: #8a5200;
+  --danger: #b92a43;
+  --danger-soft: #fde8eb;
+  --success: #1b7054;
+  --success-soft: #dff5ec;
+  --focus: #5559d9;
+  --project-indigo: #5559d9;
+  --project-sky: #2476ad;
+  --project-plum: #93489c;
+  --project-coral: #c4503d;
+  --project-leaf: #33805e;
+  --project-stone: #6b6d86;
+  --shadow-float: 0 8px 28px rgba(27,28,71,0.16);
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --ground: #0e0f26;
+  --surface: #16173a;
+  --raised: #1e2049;
+  --nav: #16173a;
+  --line: #30325f;
+  --line-strong: #8183b8;
+  --ink: #f3f3ff;
+  --ink-muted: #b0b2d6;
+  --brand: #2b2d6e;
+  --on-brand: #ffffff;
+  --on-brand-muted: #c9caec;
+  --brand-lift: #34366f;
+  --action: #c7c9ff;
+  --on-action: #14153a;
+  --action-hover: #dddeff;
+  --action-soft: #2a2c62;
+  --voice: #f5a524;
+  --on-voice: #1b1c47;
+  --voice-soft: #4a3410;
+  --voice-ink: #ffc766;
+  --danger: #ff8fa0;
+  --danger-soft: #4a1c2a;
+  --success: #7addb5;
+  --success-soft: #123d34;
+  --focus: #a9acff;
+  --project-indigo: #a9acff;
+  --project-sky: #74c0ee;
+  --project-plum: #dc9ce4;
+  --project-coral: #ff9d8b;
+  --project-leaf: #7fd1ab;
+  --project-stone: #b5b7cc;
+  --shadow-float: 0 8px 28px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme]){
+  --ground: #0e0f26;
+  --surface: #16173a;
+  --raised: #1e2049;
+  --nav: #16173a;
+  --line: #30325f;
+  --line-strong: #8183b8;
+  --ink: #f3f3ff;
+  --ink-muted: #b0b2d6;
+  --brand: #2b2d6e;
+  --on-brand: #ffffff;
+  --on-brand-muted: #c9caec;
+  --brand-lift: #34366f;
+  --action: #c7c9ff;
+  --on-action: #14153a;
+  --action-hover: #dddeff;
+  --action-soft: #2a2c62;
+  --voice: #f5a524;
+  --on-voice: #1b1c47;
+  --voice-soft: #4a3410;
+  --voice-ink: #ffc766;
+  --danger: #ff8fa0;
+  --danger-soft: #4a1c2a;
+  --success: #7addb5;
+  --success-soft: #123d34;
+  --focus: #a9acff;
+  --project-indigo: #a9acff;
+  --project-sky: #74c0ee;
+  --project-plum: #dc9ce4;
+  --project-coral: #ff9d8b;
+  --project-leaf: #7fd1ab;
+  --project-stone: #b5b7cc;
+  --shadow-float: 0 8px 28px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+}
+:root{
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --target-desktop: 40px;
+  --target-phone: 48px;
+  --target-record: 76px;
+  --nav-width: 248px;
+  --reading-width: 680px;
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-display: "Quicksand", "Nunito", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, "Segoe UI", sans-serif;
+}
+.timer{font:700 72px/72px var(--font-display);letter-spacing:-0.02em}
+.display{font:700 48px/52px var(--font-display);letter-spacing:-0.02em}
+.title{font:700 28px/34px var(--font-display);letter-spacing:-0.01em}
+.heading{font:700 20px/26px var(--font-display)}
+.reading{font:400 17px/28px var(--font-text)}
+.body{font:400 15px/22px var(--font-text)}
+.label{font:600 15px/20px var(--font-text)}
+.caption{font:500 13px/18px var(--font-text)}
