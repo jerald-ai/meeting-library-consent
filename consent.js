@@ -33,7 +33,7 @@ async function main() {
   if (!id) {
     show(
       el("h1", {}, "Meetingale"),
-      el("p", {}, "This page lets you approve Claude's read-only access to your meetings."),
+      el("p", {}, "This page lets you approve Claude's access to your meetings."),
       el("p", { class: "muted" }, "Open it from Claude: Settings › Connectors › Meeting Library › Connect."),
     );
     return;
@@ -177,7 +177,7 @@ async function consent(session) {
   }
   const host = redirectHost(data.redirect_uri);
   const name = data.client?.name || "An application";
-  const approve = el("button", { class: "primary" }, "Allow read-only access");
+  const approve = el("button", { class: "primary" }, "Allow access");
   const deny = el("button", {}, "Deny");
   const busy = (b) => [approve, deny].forEach((x) => (x.disabled = b));
   approve.addEventListener("click", async () => {
@@ -200,9 +200,11 @@ async function consent(session) {
       "ul",
       {},
       el("li", {}, "search and read your synced meetings: titles, dates, notes and transcripts"),
-      el("li", {}, "see your projects, sub-projects, participants and tags"),
+      el("li", {}, "see your pages, projects, sub-projects, participants and tags"),
+      el("li", {}, "add a project, participants or tags to a meeting, when you choose them"),
+      el("li", {}, "write a summary on a meeting, and leave tasks and decisions for you to check"),
     ),
-    el("p", {}, "It cannot change or delete anything. Audio never leaves your computer."),
+    el("p", {}, "It cannot delete anything or write on your pages. Audio never leaves your computer."),
     el(
       "p",
       { class: "muted" },
