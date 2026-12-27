@@ -199,10 +199,10 @@ async function consent(session) {
     el(
       "ul",
       {},
-      el("li", {}, "search and read your synced meetings: titles, dates, notes and transcripts"),
+      el("li", {}, "search and read your synced meetings: titles, dates, notes and transcripts, and your databases"),
       el("li", {}, "see your pages, projects, sub-projects, participants and tags"),
       el("li", {}, "add a project, participants or tags to a meeting, when you choose them"),
-      el("li", {}, "write a summary on a meeting, and leave tasks and decisions for you to check"),
+      el("li", {}, "write a summary on a meeting, and leave tasks, decisions and database rows for you to check"),
     ),
     el("p", {}, "It cannot delete anything or write on your pages. Audio never leaves your computer."),
     el(
